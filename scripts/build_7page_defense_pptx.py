@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -916,11 +917,13 @@ def main() -> int:
             page_number=relative_index + 2,
         )
 
+    output_path = Path(sys.argv[1]) if len(sys.argv) > 1 else OUTPUT_PATH
+    output_path.parent.mkdir(parents=True, exist_ok=True)
     prs.core_properties.title = "表贴式永磁同步电机 AI 快速设计助手"
     prs.core_properties.subject = "7 页课程项目答辩"
     prs.core_properties.author = "徐瑞宏"
-    prs.save(OUTPUT_PATH)
-    print(f"PPT: {OUTPUT_PATH}")
+    prs.save(output_path)
+    print(f"PPT: {output_path}")
     print(f"Slides: {len(prs.slides)}")
     return 0
 

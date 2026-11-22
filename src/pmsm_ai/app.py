@@ -132,6 +132,15 @@ QLabel#field-label {
     color: #425a51;
     font-size: 12px;
 }
+QLabel#field-header {
+    color: #71837c;
+    font-size: 10px;
+    font-weight: 700;
+}
+QLabel#field-range {
+    color: #2377a8;
+    font-size: 10px;
+}
 QLabel#field-section-title {
     color: #207f5e;
     font-size: 12px;

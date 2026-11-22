@@ -190,6 +190,7 @@ class MainWindow(QMainWindow):
             self._try_load_default_model()
 
         self.inputs: dict[str, QDoubleSpinBox | QSpinBox] = {}
+        self.range_labels: dict[str, QLabel] = {}
         self._build_interface()
         self._refresh_model_state()
 
@@ -498,6 +499,13 @@ class MainWindow(QMainWindow):
         self.input_tabs.addTab(advanced_tab, "高级参数")
         content_layout.addWidget(self.input_tabs)
 
+        range_hint = QLabel(
+            "“范围”表示当前 AI 模型允许输入的参数范围，并不代表所有真实电机的完整设计空间。"
+        )
+        range_hint.setObjectName("section-caption")
+        range_hint.setWordWrap(True)
+        content_layout.addWidget(range_hint)
+
         advanced_hint = QLabel(
             "高级页用于补充电气与机械结构数据；未修改时使用推荐默认值。"
         )
@@ -548,7 +556,11 @@ class MainWindow(QMainWindow):
         form.setHorizontalSpacing(8)
         form.setVerticalSpacing(4)
         specs = {spec.name: spec for spec in PARAMETER_SPECS}
-        for row, name in enumerate(parameter_names):
+        for column, header_text in enumerate(("参数", "数值", "单位", "范围")):
+            header = QLabel(header_text)
+            header.setObjectName("field-header")
+            form.addWidget(header, 0, column)
+        for row, name in enumerate(parameter_names, start=1):
             spec = specs[name]
             label = QLabel(spec.label)
             label.setObjectName("field-label")
@@ -568,10 +580,17 @@ class MainWindow(QMainWindow):
             self.inputs[spec.name] = control
             unit = QLabel(spec.unit)
             unit.setObjectName("field-unit")
+            range_label = QLabel(f"{spec.minimum:g}–{spec.maximum:g}")
+            range_label.setObjectName("field-range")
+            range_label.setToolTip(
+                f"当前模型允许范围：{spec.minimum:g}–{spec.maximum:g} {spec.unit}"
+            )
+            self.range_labels[spec.name] = range_label
             form.addWidget(label, row, 0)
             form.addWidget(control, row, 1)
             form.addWidget(unit, row, 2)
-        form.setRowStretch(len(parameter_names), 1)
+            form.addWidget(range_label, row, 3)
+        form.setRowStretch(len(parameter_names) + 1, 1)
         return form
 
     def _topology_changed(self) -> None:

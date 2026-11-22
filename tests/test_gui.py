@@ -21,6 +21,8 @@ def test_main_window_contains_three_workbench_tabs(qtbot, tiny_service) -> None:
     assert window.input_tabs.count() == 2
     assert window.topology_combo.count() == 5
     assert window.predict_button.isEnabled()
+    assert window.range_labels["stator_outer_diameter_mm"].text() == "80–120"
+    assert window.range_labels["current_angle_deg"].text() == "0–30"
     assert "自动计算电频率" in window.frequency_label.text()
     assert "200.0 Hz" in window.frequency_label.text()
     assert "最大深度" not in window.model_summary_label.text()

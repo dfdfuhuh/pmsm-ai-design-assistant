@@ -18,7 +18,7 @@
 D:\CODES\PMSM-AI-Design-Assistant-portable.zip
 ```
 
-约 197.9 MB。复制到另一台 Windows 10/11 64 位电脑后：
+约 201.7 MB。复制到另一台 Windows 10/11 64 位电脑后：
 
 1. 解压整个 ZIP。
 2. 进入 `PMSM-AI-Design-Assistant` 文件夹。
