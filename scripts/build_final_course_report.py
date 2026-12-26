@@ -20,11 +20,6 @@ from docx.shared import Cm, Inches, Pt, RGBColor
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 TEMPLATE_PATH = PROJECT_ROOT.parent / "course-paper-template.docx"
 OUTPUT_PATH = PROJECT_ROOT.parent / "表贴式永磁同步电机 AI 快速设计助手-期末课程论文报告.docx"
-FIGURE_PATH = (
-    PROJECT_ROOT.parent
-    / "PMSM-Python-Code-Walkthrough-assets"
-    / "app-trend.png"
-)
 
 TITLE = "表贴式永磁同步电机 AI 快速设计助手"
 BLACK = RGBColor(0, 0, 0)
@@ -45,8 +40,8 @@ TOC_PAGES = {
     "4 仿真实验与结果分析": 13,
     "4.1 实验设置": 13,
     "4.2 结果与讨论": 13,
-    "5 结论与展望": 16,
-    "参考文献": 17,
+    "5 结论与展望": 15,
+    "参考文献": 16,
 }
 
 ABSTRACT = (
@@ -218,11 +213,6 @@ BODY = {
                 "为0.1051 N·m、0.0843个百分点和0.9542个百分点。结果表明随机森林"
                 "能够较稳定地学习解析生成器的非线性关系，固定随机种子也使结果可以"
                 "复现。",
-                "图1展示了软件主界面、参数范围、电频率以及效率随转速变化的公式—AI"
-                "对照曲线。在1000—4000 rpm范围内，解析曲线从约78%上升至92%附近，"
-                "AI曲线在训练功率覆盖区内与公式保持相近趋势；低转速时轴功率低于"
-                "300 W，AI点不显示，体现了训练域约束。参数扫描中出现断点时，界面"
-                "不会把不可行区间误连为连续曲线。",
                 "需要强调，R²较高并不等于达到实际电机或Maxwell软件的工程精度。当前"
                 "样本标签全部来自合成解析公式，模型只能证明数据处理、特征构建、"
                 "训练与部署链条是自洽的。项目已完成41项自动化测试、便携版隔离启动"
@@ -646,12 +636,6 @@ def _add_body(doc: Document) -> None:
                         "百分点。误差水平说明模型能够复现合成生成器的主要规律，但"
                         "效率与脉动误差仍提示其只适合前期排序。",
                     )
-                if chapter == "4 仿真实验与结果分析" and paragraph.startswith(
-                    "图1展示了"
-                ):
-                    _add_figure(doc)
-
-
 def _add_code_block(doc: Document) -> None:
     label = doc.add_paragraph()
     label.paragraph_format.space_after = Pt(2)
@@ -739,21 +723,6 @@ def _add_metrics_table(doc: Document) -> None:
                 _set_cell_shading(cell, "D9EAF7")
 
 
-def _add_figure(doc: Document) -> None:
-    paragraph = doc.add_paragraph()
-    paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    paragraph.paragraph_format.space_before = Pt(5)
-    paragraph.paragraph_format.space_after = Pt(3)
-    run = paragraph.add_run()
-    run.add_picture(str(FIGURE_PATH), width=Inches(5.7))
-    caption = doc.add_paragraph()
-    caption.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    caption.paragraph_format.space_before = Pt(0)
-    caption.paragraph_format.space_after = Pt(7)
-    run = caption.add_run("图1 软件主界面与公式—AI效率趋势对照")
-    _set_run_font(run, size=10.5, bold=True)
-
-
 def _add_references(doc: Document) -> None:
     _add_heading(doc, "参考文献", 1)
     for index, reference in enumerate(REFERENCES, 1):
@@ -780,8 +749,6 @@ def _report_body_character_count() -> int:
 def main() -> int:
     if not TEMPLATE_PATH.is_file():
         raise FileNotFoundError(TEMPLATE_PATH)
-    if not FIGURE_PATH.is_file():
-        raise FileNotFoundError(FIGURE_PATH)
 
     doc = Document(str(TEMPLATE_PATH))
     _fill_cover_fields(doc)
